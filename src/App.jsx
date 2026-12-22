@@ -39,6 +39,7 @@ const SHOWS = [
   { date:"2026-10-03", label:"OCT 3", venue:"The Matchbox", city:"Denver, CO", url:"" },
   { date:"2026-10-22", label:"OCT 22", venue:"The Atrium Music Lounge", city:"Fort Collins, CO", url:"https://www.theatriumfortcollins.com/" },
   { date:"2026-10-23", label:"OCT 23", venue:"LongHair Records", city:"Albequerque, NM", url:"" },
+  { date:"2027-01-21", label:"JAN 21", venue:"Hi-Dive", city:"Denver, CO", url:"https://dice.fm/partner/tickets/event/vv39v6-candy-chic-plastic-mystic-jake-luna-the-bad-weather-21st-jan-hi-dive-denver-tickets?dice_id=11441462&dice_channel=web&dice_tags=organic&dice_campaign=Hi-Dive+Denver%2C+Inc&dice_feature=mio_marketing&utm_source=web&utm_campaign=Hi-Dive+Denver%2C+Inc&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Q8zMjdPTEyztDQ3SrGvK0pNSy0qysxLj08qyi8vTi2y9c1PysxJVTUyCE5MSyzKBADtqPAaRAAAAA%3D%3D&_branch_match_id=1663682248055386173&lng=en-US" },
 ];
 
 // ─────────────────────────────────────────────
@@ -505,7 +506,7 @@ export default function App() {
             <h2 style={{fontFamily:FONTS.display,fontSize:"clamp(1.8rem,3.2vw,2.8rem)",
               fontWeight:700,marginBottom:"2.5rem",color:C.ivory}}>Upcoming Shows</h2>
             <div style={{borderTop:`1px solid ${C.border}`}}/>
-            {SHOWS.filter(s => new Date(s.date) >= new Date()).map(s => (
+            {SHOWS.filter(s => new Date(s.date + "T23:59:59") >= new Date()).map(s => (
               <div key={s.date} style={{padding:"1.2rem 0",borderBottom:`1px solid ${C.border}`}}>
                 {mobile ? (
                   <div style={{display:"flex",flexDirection:"column",gap:"0.5rem"}}>
